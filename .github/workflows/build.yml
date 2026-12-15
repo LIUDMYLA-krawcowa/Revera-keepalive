@@ -19,7 +19,13 @@ jobs:
           cd src/Revera-keepalive/base
           chmod +x gradlew
           ./gradlew assembleDebug -Pabis=arm64-v8a
+      - name: Найти APK
+        run: |
+          mkdir -p out
+          find src -name '*.apk' -not -path '*/intermediates/*' -print -exec cp {} out/ \;
+          ls -la out
       - uses: actions/upload-artifact@v7
         with:
           name: revera-apk
-          path: src/Revera-keepalive/base/app/build/outputs/apk/debug/*.apk
+          path: out/*.apk
+          if-no-files-found: error
